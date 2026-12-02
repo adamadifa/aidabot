@@ -154,16 +154,16 @@ class RAGEngine {
         }
       }
 
-      // 2. Keyword Matching di Judul Section & Isi Konten
+      // 2. Keyword Matching di Judul Section & Isi Konten (prioritas tinggi untuk query terbaru)
       for (const token of queryTokens) {
-        if (sectionLower.includes(token)) score += 35;
-        if (fullTextLower.includes(token)) score += 15;
+        if (sectionLower.includes(token)) score += 50;
+        if (fullTextLower.includes(token)) score += 40;
       }
 
       // 3. Keyword Matching dari Konteks Riwayat
       for (const token of combinedTokens) {
-        if (sectionLower.includes(token)) score += 10;
-        if (fullTextLower.includes(token)) score += 5;
+        if (sectionLower.includes(token)) score += 5;
+        if (fullTextLower.includes(token)) score += 2;
       }
 
       // 4. Sedikit prioritas pada profil umum jika ada kecocokan kata
@@ -187,7 +187,7 @@ class RAGEngine {
   /**
    * Format context dokumen menjadi string untuk prompt LLM
    */
-  buildContextString(query, conversationHistory = [], topK = 3) {
+  buildContextString(query, conversationHistory = [], topK = 8) {
     const relevantChunks = this.search(query, conversationHistory, topK);
     if (!relevantChunks.length) return 'Tidak ada data spesifik yang ditemukan.';
 
