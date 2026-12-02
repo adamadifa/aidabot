@@ -266,7 +266,7 @@ ${context}
       messages,
       model: config.groq.model,
       temperature: 0.25,
-      max_tokens: 800, // 800 tokens — cukup tuntas untuk chat CS
+      max_tokens: 2048, // 2048 tokens agar daftar harga/produk tidak terpotong
     });
 
     return chatCompletion.choices[0]?.message?.content || '';
