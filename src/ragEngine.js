@@ -187,8 +187,11 @@ class RAGEngine {
   /**
    * Format context dokumen menjadi string untuk prompt LLM
    */
-  buildContextString(query, conversationHistory = [], topK = 8) {
-    const relevantChunks = this.search(query, conversationHistory, topK);
+  buildContextString(query, conversationHistory = [], topK = 12) {
+    // Jika total chunk masih ringkas (<= 25), sertakan semua chunk yang sudah diurutkan relevansinya
+    // agar AI tidak pernah kehilangan konteks cabang, kota, atau produk akibat perbedaan sinonim.
+    const effectiveLimit = this.chunks.length <= 25 ? this.chunks.length : topK;
+    const relevantChunks = this.search(query, conversationHistory, effectiveLimit);
     if (!relevantChunks.length) return 'Tidak ada data spesifik yang ditemukan.';
 
     return relevantChunks
