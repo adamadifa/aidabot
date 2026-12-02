@@ -23,9 +23,7 @@ CV Makmur Permata berkomitmen memproduksi produk pangan yang higienis, aman diko
    - Tersedia dalam beragam ukuran kemasan (sachet, botol, hingga kemasan besar/bal) untuk kebutuhan rumah tangga maupun pelaku usaha kuliner dan *frozen food*.
 
 ### Jaringan Distribusi
-CV Makmur Permata memiliki jaringan distribusi dan cabang yang tersebar di berbagai wilayah di Pulau Jawa untuk melayani kebutuhan konsumen ritel, grosir, maupun mitra usaha kuliner.
+CV Makmur Permata memiliki jaringan distribusi dan cabang resmi yang tersebar di berbagai wilayah di Pulau Jawa (Jawa Barat, Banten, Jawa Tengah, DIY, dan Jawa Timur) untuk melayani kebutuhan konsumen ritel, grosir, maupun mitra usaha kuliner.
 
-### Layanan Pelanggan & Pemesanan *(Lengkapi sesuai kebijakan internal)*
-- **Jam Operasional CS:** Senin – Sabtu, pukul 08.00 – 16.30 WIB *(sesuaikan jika berbeda)*
-- **Kontak Resmi / Admin Pemesanan:** *(isi nomor admin/sales resmi jika diperlukan)*
-- **Informasi Kemitraan / Grosir:** Hubungi tim sales atau admin cabang terdekat sesuai wilayah Anda.
+### Layanan Pengaduan & Komplain
+Untuk keluhan produk, pengiriman, atau layanan, pelanggan dapat langsung mengisi formulir pengaduan resmi di: https://pedasalami.com/komplain

@@ -9,7 +9,8 @@ Berikut adalah daftar resmi Kantor Pusat serta mitra distribusi / cabang aktif C
   - Email: makmurpermata1968@gmail.com
 
 ### Wilayah Jawa Barat & Banten
-- **Cabang Tasikmalaya (TSM) — PT. CAHAYA RIANG GALUNGGUNG**
+- **Cabang Tasikmalaya / Tasik (TSM) — PT. CAHAYA RIANG GALUNGGUNG**
+  - Kota/Wilayah: Tasikmalaya (Tasik), Jawa Barat
   - Alamat: Jalan Perintis Kemerdekaan No. 160, Kel. Karsamenak, Kec. Kawalu, Kota Tasikmalaya, Jawa Barat 46182
   - No. HP / Telepon: 082117961191
   - Email: cahayarianggalunggung.tasik@gmail.com
@@ -52,7 +53,8 @@ Berikut adalah daftar resmi Kantor Pusat serta mitra distribusi / cabang aktif C
   - Alamat: Jl. Sultan Agung No. 8A, Ds. Karangnanas, Kec. Sokaraja, Kab. Banyumas, Jawa Tengah 53181
   - Email: cakrawalapangan.banyumas@gmail.com
 
-- **Cabang Yogyakarta / Klaten (KLT) — PT. INTI SARI CAPSAICINDO**
+- **Cabang Yogyakarta / Jogja / Klaten (KLT) — PT. INTI SARI CAPSAICINDO**
+  - Kota/Wilayah: Yogyakarta (Jogja), Klaten, Jawa Tengah & DIY
   - Alamat: Jalan Mataram No. 7, Belang Wetan, Ds. Belangwetan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah 57436
   - Email: intisaricapsaicindo.klaten@gmail.com
 
@@ -62,6 +64,7 @@ Berikut adalah daftar resmi Kantor Pusat serta mitra distribusi / cabang aktif C
 
 ### Wilayah Jawa Timur
 - **Cabang Surabaya / Sidoarjo (SBY) — PT. LANGGENG KARYA ABHINAYA**
+  - Kota/Wilayah: Surabaya, Sidoarjo, Jawa Timur
   - Alamat: Wonokerto Timur No. 10 RT 002 RW 002, Kel. Kedung Wonokerto, Kec. Prambon, Kab. Sidoarjo, Jawa Timur 61264
   - Email: langgengkaryaabhinaya.sidoarjo@gmail.com
 
