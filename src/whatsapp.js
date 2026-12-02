@@ -355,12 +355,33 @@ class WhatsAppBot {
       try {
         await this.sock.logout();
       } catch (err) {
+        // ignore if already closed
+      }
+      try {
+        this.sock.end?.();
+      } catch (err) {
         // ignore
       }
+      this.sock = null;
     }
+
+    // Hapus folder session agar QR baru muncul untuk nomor baru
+    try {
+      if (fs.existsSync(config.paths.session)) {
+        fs.rmSync(config.paths.session, { recursive: true, force: true });
+      }
+    } catch (err) {
+      console.error('[WhatsApp] Gagal menghapus folder session:', err.message);
+    }
+
     this.status = 'DISCONNECTED';
     this.userInfo = null;
+    this.qrCodeRaw = null;
+    this.qrCodeDataUrl = null;
     this.notifyStatus();
+
+    // Mulai ulang agar QR Code baru langsung tampil
+    setTimeout(() => this.start(), 800);
   }
 }
 

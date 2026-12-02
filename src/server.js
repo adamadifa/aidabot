@@ -85,6 +85,15 @@ export function createServer() {
     }
   });
 
+  app.post('/api/disconnect-wa', async (req, res) => {
+    try {
+      await whatsappBot.logout();
+      res.json({ success: true, message: 'WhatsApp berhasil di-disconnect. Menyiapkan QR Code baru...' });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   // 6. Get Documents List with details
   app.get('/api/documents', (req, res) => {
     try {
@@ -1522,7 +1531,7 @@ function renderDashboardHtml(initialTab = 'chat') {
               <div>
                 <div style="font-size: 1.15rem; font-weight: 700; color: var(--text);" id="waUserNameConnected">-</div>
                 <div style="font-size: 0.9rem; color: var(--primary); font-family: var(--font-mono); font-weight: 700;" id="waUserNumberConnected">-</div>
-                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Status: Aktif Melayani Chat Calon Santri</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">Status: Aktif Melayani Gateway &amp; CS</div>
               </div>
             </div>
 
@@ -1539,6 +1548,14 @@ function renderDashboardHtml(initialTab = 'chat') {
             <div class="prop-row">
               <span class="prop-label">Penyimpanan Sesi</span>
               <span class="prop-val" style="font-family: var(--font-mono); font-size: 0.8rem;">session/baileys</span>
+            </div>
+            <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+              <button type="button" id="btnDisconnectWa" class="btn btn-sm"
+                style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; font-weight: 700;"
+                onclick="disconnectWhatsApp()">
+                <i class="ti ti-logout"></i>
+                <span>Disconnect &amp; Ganti Nomor</span>
+              </button>
             </div>
           </div>
 
@@ -2127,6 +2144,29 @@ function renderDashboardHtml(initialTab = 'chat') {
         fetchStatus();
       } catch (err) {
         showToast('Gagal me-restart WhatsApp', 'ti-alert-circle');
+      }
+    }
+
+    async function disconnectWhatsApp() {
+      if (!confirm('Putuskan koneksi WhatsApp saat ini untuk ganti ke nomor baru?')) return;
+      const btn = document.getElementById('btnDisconnectWa');
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.6';
+      }
+      showToast('Memutuskan koneksi & menghapus sesi lama...', 'ti-logout');
+      try {
+        const res = await fetch('/api/disconnect-wa', { method: 'POST' });
+        const data = await res.json();
+        showToast(data.message || 'WhatsApp terputus. Menyiapkan QR baru...', 'ti-circle-check');
+        fetchStatus();
+      } catch (err) {
+        showToast('Gagal memutus koneksi WhatsApp', 'ti-alert-circle');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        }
       }
     }
 
