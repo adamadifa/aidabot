@@ -235,7 +235,7 @@ function renderDashboardHtml(initialTab = 'chat') {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aisah - AI Assistant SPMB Pesantren Al-Amin</title>
+  <title>Aida - AI Customer Service CV Makmur Permata</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1288,10 +1288,10 @@ function renderDashboardHtml(initialTab = 'chat') {
         </div>
         <div class="brand-text">
           <h1>
-            Aisah SPMB
+            Aida CS
             <span class="brand-tag">AI CS</span>
           </h1>
-          <div class="brand-subtitle" id="topCampusName">Pesantren Persatuan Islam 80 Al Amin</div>
+          <div class="brand-subtitle" id="topCampusName">CV Makmur Permata</div>
         </div>
       </div>
 
@@ -1340,7 +1340,7 @@ function renderDashboardHtml(initialTab = 'chat') {
               </div>
               <div>
                 <div class="chat-header-name">
-                  <span>Aisah CS SPMB</span>
+                  <span>Aida CS Makmur Permata</span>
                   <i class="ti ti-circle-check-filled verified-icon" title="AI Assistant Resmi"></i>
                 </div>
                 <div class="chat-header-sub" id="chatEngineSubtitle">
@@ -1364,11 +1364,11 @@ function renderDashboardHtml(initialTab = 'chat') {
                 <i class="ti ti-message-chatbot"></i>
               </div>
               <div class="msg-bubble">
-                <p><strong>Bismillahirrahmanirrahim.</strong></p>
-                <p>Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di Layanan Informasi SPMB Pesantren Persatuan Islam 80 Al Amin.</p>
-                <p>Saya <strong>Aisah</strong>, asisten AI Customer Service SPMB. Ada yang bisa Aisah bantu terkait syarat pendaftaran, rincian biaya pendidikan (TK, SDIT, MTs, MA), asrama santri, atau alur tes seleksi?</p>
+                <p><strong>Halo, Bapak/Ibu.</strong></p>
+                <p>Selamat datang di Layanan Informasi Customer Service <strong>CV Makmur Permata</strong>.</p>
+                <p>Saya <strong>Aida</strong>, asisten AI Customer Service. Ada yang bisa Aida bantu terkait profil perusahaan, daftar harga produk (Cabe Bubuk AIDA &amp; Saus Cap Swan Terbang), lokasi cabang, atau pengaduan?</p>
                 <div class="msg-meta">
-                  <span>Aisah AI • Layanan Resmi</span>
+                  <span>Aida AI • Layanan Resmi</span>
                   <button type="button" class="msg-copy-btn" onclick="copyText(this)">
                     <i class="ti ti-copy"></i> Salin
                   </button>
@@ -1382,20 +1382,20 @@ function renderDashboardHtml(initialTab = 'chat') {
             <span class="quick-chips-label">
               <i class="ti ti-sparkles"></i> Pintasan:
             </span>
-            <button type="button" class="quick-chip" onclick="sendQuick('Berapa rincian biaya masuk SDIT Al-Amin?')">
-              <i class="ti ti-coin"></i> Biaya SDIT
+            <button type="button" class="quick-chip" onclick="sendQuick('Berapa daftar harga produk Makmur Permata?')">
+              <i class="ti ti-coin"></i> Daftar Harga
             </button>
-            <button type="button" class="quick-chip" onclick="sendQuick('Berapa biaya masuk dan bulanan asrama santri?')">
-              <i class="ti ti-building-bank"></i> Biaya Asrama
+            <button type="button" class="quick-chip" onclick="sendQuick('Apakah ada cabang di Tasik?')">
+              <i class="ti ti-map-pin"></i> Cabang Tasik
             </button>
-            <button type="button" class="quick-chip" onclick="sendQuick('Kapan jadwal pendaftaran Gelombang 1?')">
-              <i class="ti ti-calendar"></i> Jadwal SPMB
+            <button type="button" class="quick-chip" onclick="sendQuick('Apa saja produk unggulan CV Makmur Permata?')">
+              <i class="ti ti-package"></i> Produk Unggulan
             </button>
-            <button type="button" class="quick-chip" onclick="sendQuick('Apa saja persyaratan pendaftaran MTs dan MA Persis?')">
-              <i class="ti ti-file-certificate"></i> Syarat MTs & MA
+            <button type="button" class="quick-chip" onclick="sendQuick('Di mana alamat kantor pusatnya?')">
+              <i class="ti ti-building"></i> Kantor Pusat
             </button>
-            <button type="button" class="quick-chip" onclick="sendQuick('Apakah anak harus sudah lancar membaca untuk masuk TK Calisa?')">
-              <i class="ti ti-mood-kid"></i> Calistung TK
+            <button type="button" class="quick-chip" onclick="sendQuick('Saya mau komplain terkait produk')">
+              <i class="ti ti-alert-circle"></i> Komplain Produk
             </button>
           </div>
 
@@ -1418,7 +1418,7 @@ function renderDashboardHtml(initialTab = 'chat') {
           </div>
           <div class="chat-note">
             <i class="ti ti-info-circle"></i>
-            <span>Jawaban AI dirangkum langsung dari dokumen Knowledge Base RAG Pesantren Persatuan Islam 80 Al Amin.</span>
+            <span>Jawaban AI dirangkum langsung dari dokumen Knowledge Base RAG CV Makmur Permata.</span>
           </div>
         </div>
 
@@ -1450,13 +1450,13 @@ function renderDashboardHtml(initialTab = 'chat') {
           <div class="sidebar-widget">
             <div class="widget-title">
               <i class="ti ti-bulb"></i>
-              <span>Tips Pengujian SPMB</span>
+              <span>Tips Pengujian CS</span>
             </div>
             <p style="font-size: 0.8rem; color: var(--text-body); line-height: 1.6; margin-bottom: 10px;">
-              Aisah telah dilengkapi dengan logika <strong>Context Isolation</strong> untuk membedakan secara cerdas antara unit <strong>TK, SDIT, MTs/MA, dan Asrama</strong>.
+              Aida telah dilengkapi dengan <strong>Knowledge Base Produk, Harga &amp; Cabang</strong> CV Makmur Permata serta auto-routing komplain ke <code>pedasalami.com/komplain</code>.
             </p>
             <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
-              Cobalah bertanya spesifik per unit atau gabungan (misal: <em>"Berapa total biaya masuk SDIT jika sekaligus mukim di asrama?"</em>).
+              Cobalah bertanya seputar harga produk, lokasi cabang (misal: <em>"Di Tasik ada cabang?"</em>), atau simulasi komplain produk.
             </p>
           </div>
         </aside>
@@ -1476,7 +1476,7 @@ function renderDashboardHtml(initialTab = 'chat') {
                 <i class="ti ti-brand-whatsapp"></i>
                 <span>Status Gateway WhatsApp</span>
               </div>
-              <div class="card-subtitle">Koneksi nomor resmi layanan WhatsApp Bot SPMB</div>
+              <div class="card-subtitle">Koneksi nomor resmi layanan WhatsApp Bot &amp; Gateway</div>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" onclick="restartWhatsApp()">
               <i class="ti ti-refresh"></i>
@@ -1490,7 +1490,7 @@ function renderDashboardHtml(initialTab = 'chat') {
               Pindai Kode QR untuk Menghubungkan
             </div>
             <div style="font-size: 0.82rem; color: var(--text-muted);">
-              Gunakan aplikasi WhatsApp pada ponsel resmi admin SPMB
+              Gunakan aplikasi WhatsApp pada ponsel resmi admin/gateway
             </div>
 
             <div class="qr-white-frame">
@@ -1660,9 +1660,9 @@ function renderDashboardHtml(initialTab = 'chat') {
             <div>
               <div class="card-title">
                 <i class="ti ti-books"></i>
-                <span>Daftar Dokumen Informasi SPMB</span>
+                <span>Daftar Dokumen Knowledge Base</span>
               </div>
-              <div class="card-subtitle">File dokumen Markdown di folder <code>data/documents/</code> yang menjadi acuan resmi Aisah</div>
+              <div class="card-subtitle">File dokumen Markdown di folder <code>data/documents/</code> yang menjadi acuan resmi Aida</div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="reloadDocs()">
               <i class="ti ti-refresh"></i>
@@ -1873,7 +1873,7 @@ function renderDashboardHtml(initialTab = 'chat') {
 
           const phone = data.whatsapp.userInfo?.id ? '+' + data.whatsapp.userInfo.id.split(':')[0] : 'Nomor Terhubung';
           document.getElementById('waUserNumberConnected').innerText = phone;
-          document.getElementById('waUserNameConnected').innerText = data.whatsapp.userInfo?.name || 'Aisah Bot SPMB';
+          document.getElementById('waUserNameConnected').innerText = data.whatsapp.userInfo?.name || 'Aida Bot';
           document.getElementById('waActiveSessions').innerText = (data.whatsapp.activeSessionsCount || 0) + ' Sesi';
         } else if (data.whatsapp.status === 'WAITING_QR' && data.whatsapp.qrCodeDataUrl) {
           topWaDot.className = 'status-dot waiting';
@@ -2025,7 +2025,7 @@ function renderDashboardHtml(initialTab = 'chat') {
 
       const meta = document.createElement('div');
       meta.className = 'msg-meta';
-      meta.innerHTML = '<span>Dibalas via: ' + (provider ? provider.toUpperCase() : 'Aisah Engine') + '</span>';
+      meta.innerHTML = '<span>Dibalas via: ' + (provider ? provider.toUpperCase() : 'Aida Engine') + '</span>';
 
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
@@ -2057,7 +2057,7 @@ function renderDashboardHtml(initialTab = 'chat') {
 
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
-      bubble.innerHTML = '<span style="color:var(--text-muted); font-style:italic; display:flex; align-items:center; gap:8px;"><i class="ti ti-loader-2 ti-spin"></i> Aisah sedang mencari data SPMB & merangkum jawaban...</span>';
+      bubble.innerHTML = '<span style="color:var(--text-muted); font-style:italic; display:flex; align-items:center; gap:8px;"><i class="ti ti-loader-2 ti-spin"></i> Aida sedang mencari data & merangkum jawaban...</span>';
 
       group.appendChild(avatar);
       group.appendChild(bubble);
@@ -2096,9 +2096,9 @@ function renderDashboardHtml(initialTab = 'chat') {
           </div>
           <div class="msg-bubble">
             <p><strong>Riwayat obrolan telah direset.</strong></p>
-            <p>Silakan tanyakan informasi seputar pendaftaran santri baru, jadwal, biaya, atau program di Pesantren Persatuan Islam 80 Al Amin.</p>
+            <p>Silakan tanyakan informasi seputar profil CV Makmur Permata, daftar harga produk, atau lokasi cabang kami.</p>
             <div class="msg-meta">
-              <span>Aisah AI • Siap Melayani</span>
+              <span>Aida AI • Siap Melayani</span>
             </div>
           </div>
         </div>

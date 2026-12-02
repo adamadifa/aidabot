@@ -79,7 +79,7 @@ export async function loadDocuments() {
 function parseMarkdown(mdText, filename) {
   const lines = mdText.split(/\r?\n/);
   const sections = [];
-  let currentHeader = 'Pendahuluan SPMB';
+  let currentHeader = 'Informasi Umum';
   let currentContent = [];
 
   for (const line of lines) {

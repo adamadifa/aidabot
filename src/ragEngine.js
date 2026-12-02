@@ -166,14 +166,9 @@ class RAGEngine {
         if (fullTextLower.includes(token)) score += 5;
       }
 
-      // 4. File Profil Umum & FAQ selalu relevan untuk info kontak/biaya/jadwal
-      if (fileLower.includes('01_profil_dan_alur_spmb')) {
-        score += 20;
-      }
-      if (fileLower.includes('07_faq_spmb')) {
-        if (activeUnit && fullTextLower.includes(activeUnit)) {
-          score += 50;
-        }
+      // 4. Sedikit prioritas pada profil umum jika ada kecocokan kata
+      if (score > 0 && fileLower.includes('01_profil_perusahaan')) {
+        score += 5;
       }
 
       return {

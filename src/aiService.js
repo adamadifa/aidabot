@@ -101,7 +101,7 @@ ${context}
     const isGreetingOnly = /^(assalamu'?alaikum|halo|hai|pagi|siang|sore|malam|permisi|tes|test|p)$/i.test(cleanLower);
 
     if (isFirstMessage && isGreetingOnly) {
-      const greetingReply = "Bismillahirrahmanirrahim.\n\nPerkenalkan, saya *Aisah*, AI Customer Service SPMB Pesantren Persatuan Islam 80 Al Amin. Ada yang bisa Aisah bantu terkait informasi SPMB Bapak/Ibu? 😊";
+      const greetingReply = "Halo, Bapak/Ibu! 👋\n\nPerkenalkan, saya *Aida*, AI Customer Service resmi *CV Makmur Permata* (produsen Cabe Bubuk AIDA & Saus Cap Swan Terbang). Ada yang bisa Aida bantu terkait informasi produk, harga, atau cabang kami? 😊";
       this.addMessageToHistory(sessionId, 'user', userMessage);
       this.addMessageToHistory(sessionId, 'assistant', greetingReply);
       return {
@@ -117,7 +117,7 @@ ${context}
                           /^(oke\s+makasih|ok\s+makasih|sip\s+makasih|siap\s+makasih)/i.test(cleanLower);
 
     if (isClosingOnly) {
-      const closingReply = "Sama-sama, Ayah/Bunda. Semoga informasi yang Aisah sampaikan bermanfaat. Jika sewaktu-waktu membutuhkan bantuan seputar SPMB Pesantren Persis 80 Al-Amin, jangan sungkan untuk menghubungi Aisah kembali ya. 😊";
+      const closingReply = "Sama-sama, Bapak/Ibu. Semoga informasi yang Aida sampaikan bermanfaat. Jika sewaktu-waktu membutuhkan bantuan seputar produk atau cabang CV Makmur Permata, jangan sungkan menghubungi Aida kembali ya. 😊";
       this.addMessageToHistory(sessionId, 'user', userMessage);
       this.addMessageToHistory(sessionId, 'assistant', closingReply);
       return {
@@ -143,7 +143,7 @@ ${context}
     // 2. Cek apakah ada API key yang terpasang
     if (!config.gemini.apiKey && !config.groq.apiKey) {
       return {
-        reply: `Bismillahirrahmanirrahim.\n\nPerkenalkan, saya *Aisah*, AI Customer Service SPMB Pesantren Persatuan Islam 80 Al Amin.\n\n*Pemberitahuan Sistem:* API Key untuk Gemini atau Groq belum diisi di file *.env*. Mohon isi GEMINI_API_KEY atau GROQ_API_KEY terlebih dahulu agar Aisah dapat membalas secara aktif.`,
+        reply: `Halo, Bapak/Ibu.\n\nPerkenalkan, saya *Aida*, AI Customer Service resmi *CV Makmur Permata*.\n\n*Pemberitahuan Sistem:* API Key untuk Gemini atau Groq belum diisi di file *.env*. Mohon isi GEMINI_API_KEY atau GROQ_API_KEY terlebih dahulu agar Aida dapat membalas secara aktif.`,
         provider: 'none-mock',
         contextRetrieved: context
       };
