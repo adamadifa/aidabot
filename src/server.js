@@ -1375,7 +1375,7 @@ function renderDashboardHtml(initialTab = 'chat') {
               <div class="msg-bubble">
                 <p><strong>Halo, Bapak/Ibu.</strong></p>
                 <p>Selamat datang di Layanan Informasi Customer Service <strong>CV Makmur Permata</strong>.</p>
-                <p>Saya <strong>Aida</strong>, asisten AI Customer Service. Ada yang bisa Aida bantu terkait profil perusahaan, daftar harga produk (Cabe Bubuk AIDA &amp; Saus Cap Swan Terbang), lokasi cabang, atau pengaduan?</p>
+                <p>Saya <strong>Aida</strong>, asisten AI Customer Service. Ada yang bisa Aida bantu terkait profil perusahaan, daftar produk (Cabe Bubuk AIDA &amp; Saus Cap Swan Terbang), lokasi cabang, atau pengaduan?</p>
                 <div class="msg-meta">
                   <span>Aida AI • Layanan Resmi</span>
                   <button type="button" class="msg-copy-btn" onclick="copyText(this)">
@@ -1391,8 +1391,8 @@ function renderDashboardHtml(initialTab = 'chat') {
             <span class="quick-chips-label">
               <i class="ti ti-sparkles"></i> Pintasan:
             </span>
-            <button type="button" class="quick-chip" onclick="sendQuick('Berapa daftar harga produk Makmur Permata?')">
-              <i class="ti ti-coin"></i> Daftar Harga
+            <button type="button" class="quick-chip" onclick="sendQuick('Apa saja daftar produk Makmur Permata?')">
+              <i class="ti ti-package"></i> Daftar Produk
             </button>
             <button type="button" class="quick-chip" onclick="sendQuick('Apakah ada cabang di Tasik?')">
               <i class="ti ti-map-pin"></i> Cabang Tasik
@@ -1462,10 +1462,10 @@ function renderDashboardHtml(initialTab = 'chat') {
               <span>Tips Pengujian CS</span>
             </div>
             <p style="font-size: 0.8rem; color: var(--text-body); line-height: 1.6; margin-bottom: 10px;">
-              Aida telah dilengkapi dengan <strong>Knowledge Base Produk, Harga &amp; Cabang</strong> CV Makmur Permata serta auto-routing komplain ke <code>pedasalami.com/komplain</code>.
+              Aida telah dilengkapi dengan <strong>Knowledge Base Produk &amp; Cabang</strong> CV Makmur Permata serta auto-routing komplain ke <code>pedasalami.com/komplain</code>.
             </p>
             <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">
-              Cobalah bertanya seputar harga produk, lokasi cabang (misal: <em>"Di Tasik ada cabang?"</em>), atau simulasi komplain produk.
+              Cobalah bertanya seputar produk, lokasi cabang (misal: <em>"Di Tasik ada cabang?"</em>), atau simulasi komplain produk.
             </p>
           </div>
         </aside>
@@ -2113,7 +2113,7 @@ function renderDashboardHtml(initialTab = 'chat') {
           </div>
           <div class="msg-bubble">
             <p><strong>Riwayat obrolan telah direset.</strong></p>
-            <p>Silakan tanyakan informasi seputar profil CV Makmur Permata, daftar harga produk, atau lokasi cabang kami.</p>
+            <p>Silakan tanyakan informasi seputar profil CV Makmur Permata, daftar produk, atau lokasi cabang kami.</p>
             <div class="msg-meta">
               <span>Aida AI • Siap Melayani</span>
             </div>

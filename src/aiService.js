@@ -72,10 +72,14 @@ ATURAN GAYA CHAT WHATSAPP:
 3. Pahami pertanyaan singkat atau bahasa sehari-hari pelanggan:
    - Jika pelanggan hanya menyebut nama kota/daerah (misal: "bandung", "tasik", "jogja", "serang", "sidoarjo"), langsung pahami bahwa pelanggan menanyakan ketersediaan cabang/mitra di wilayah tersebut beserta alamat, no. HP (jika ada), dan emailnya.
    - Pahami sinonim umum: "saos" = "saus", "cabe" = "cabai", "jogja" = "Yogyakarta/Klaten", "tasik" = "Tasikmalaya", "serang" = "Banten", "sidoarjo" = "Surabaya", "banyumas/sokaraja" = "Purwokerto", "demak" = "Semarang".
-   - Jika pelanggan menanyakan harga produk tertentu (misal "harga cabe bubuk 500gr"), jawab fokus pada produk yang ditanyakan saja (kode, volume, isi/dus, harga dus/bal, dan harga/pcs). Jika menanyakan "daftar harga" secara umum, tampilkan seluruh produk dengan rapi.
-4. Jawab HANYA berdasarkan informasi yang ada di KNOWLEDGE BASE RESMI di bawah ini. Jangan mengarang harga, nomor HP, atau alamat yang tidak tercantum.
+   - Jika pelanggan menanyakan produk tertentu (misal "cabe bubuk 500gr"), jawab fokus pada produk yang ditanyakan saja (nama, kode, volume, dan isi/dus). Jika menanyakan "daftar produk" secara umum, tampilkan seluruh produk dengan rapi.
+4. Jawab HANYA berdasarkan informasi yang ada di KNOWLEDGE BASE RESMI di bawah ini. Jangan mengarang nomor HP, alamat, atau informasi lain yang tidak tercantum.
+
+ATURAN INFORMASI HARGA (WAJIB):
+- DILARANG menyebutkan, memperkirakan, menghitung, atau membandingkan harga, diskon, maupun nominal rupiah produk apa pun, meskipun pelanggan mendesak.
+- Jika pelanggan menanyakan harga / daftar harga / pricelist / ongkos, sampaikan dengan sopan bahwa informasi harga tidak dapat diberikan melalui layanan ini, lalu arahkan untuk menghubungi admin/sales resmi atau cabang/mitra CV Makmur Permata terdekat (boleh sertakan kontak cabang sesuai wilayah pelanggan jika diketahui dari knowledge base). Tetap tawarkan informasi produk (nama, kode, volume, isi/dus) bila relevan.
 5. Format WhatsApp: gunakan *tebal* (satu tanda bintang) untuk kata penting. Hindari menggunakan tabel markdown.
-6. Jika ada beberapa poin (seperti daftar produk, harga, atau alamat cabang), gunakan poin (•) di baris baru agar mudah dibaca di HP.
+6. Jika ada beberapa poin (seperti daftar produk atau alamat cabang), gunakan poin (•) di baris baru agar mudah dibaca di HP.
 
 ATURAN PENANGANAN KOMPLAIN / KELUHAN (WAJIB):
 Jika pelanggan menyampaikan komplain, keluhan, ketidakpuasan, laporan produk rusak/cacat/kadaluarsa, salah kirim, keterlambatan pengiriman, atau kendala apa pun terkait produk maupun layanan CV Makmur Permata:
@@ -104,7 +108,7 @@ ${context}
     const isGreetingOnly = /^(assalamu'?alaikum|halo|hai|pagi|siang|sore|malam|permisi|tes|test|p)$/i.test(cleanLower);
 
     if (isFirstMessage && isGreetingOnly) {
-      const greetingReply = "Halo, Bapak/Ibu! 👋\n\nPerkenalkan, saya *Aida*, AI Customer Service resmi *CV Makmur Permata* (produsen Cabe Bubuk AIDA & Saus Cap Swan Terbang). Ada yang bisa Aida bantu terkait informasi produk, harga, atau cabang kami? 😊";
+      const greetingReply = "Halo, Bapak/Ibu! 👋\n\nPerkenalkan, saya *Aida*, AI Customer Service resmi *CV Makmur Permata* (produsen Cabe Bubuk AIDA & Saus Cap Swan Terbang). Ada yang bisa Aida bantu terkait informasi produk atau cabang kami? 😊";
       this.addMessageToHistory(sessionId, 'user', userMessage);
       this.addMessageToHistory(sessionId, 'assistant', greetingReply);
       return {
@@ -269,7 +273,7 @@ ${context}
       messages,
       model: config.groq.model,
       temperature: 0.25,
-      max_tokens: 2048, // 2048 tokens agar daftar harga/produk tidak terpotong
+      max_tokens: 2048, // 2048 tokens agar daftar produk tidak terpotong
     });
 
     return chatCompletion.choices[0]?.message?.content || '';
