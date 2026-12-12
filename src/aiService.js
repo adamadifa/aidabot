@@ -54,7 +54,18 @@ class AIService {
   /**
    * System prompt resmi Customer Service CV Makmur Permata
    */
-  buildSystemPrompt(context, isFirstMessage = false) {
+  buildSystemPrompt(context, intent = 'greeting') {
+    if (intent === 'closing') {
+      return `Kamu adalah asisten AI Customer Service yang bertugas memberikan **ucapan salam penutup saja**.
+
+ATURAN WAJIB:
+1. Balas HANYA dengan ucapan terima kasih / salam penutup yang ramah, sopan, dan singkat (1-2 kalimat).
+2. DILARANG memberikan informasi produk, harga, cabang, promo, atau pembahasan lain.
+3. Contoh gaya bahasa:
+   - "Sama-sama Kak, terima kasih kembali sudah menghubungi kami. Semoga harinya menyenangkan!"
+   - "Terima kasih kembali Kak. Jika ada hal lain yang ingin disampaikan nanti, silakan hubungi kami lagi ya."`;
+    }
+
     return `Kamu adalah asisten AI Customer Service yang bertugas memberikan **ucapan salam pembuka awal saja**.
 
 ATURAN WAJIB:
@@ -73,10 +84,28 @@ ATURAN WAJIB:
   async generateReply(sessionId, userMessage) {
     const history = this.getSessionHistory(sessionId);
     const isFirstMessage = history.length === 0;
+    const cleanLower = userMessage.trim().toLowerCase();
 
-    // Tidak menggunakan RAG context karena AI hanya membalas ucapan salam awal
+    const isClosingOnly = /^(terima\s*kasih|makasih|mksh|tengkyu|thanks|thank\s*you|syukron|jazakallah|nanti\s*lagi|cukup|sudah\s*cukup|close|bye|selesai|sampai\s*jumpa)[\s!.,?]*$/i.test(cleanLower) ||
+                          /^(oke|ok|sip|siap|baik)\s+(terima\s*kasih|makasih|cukup|selesai)/i.test(cleanLower) ||
+                          /^(kayanya|kayaknya)\s+(cukup|nanti)/i.test(cleanLower);
+
+    const isGreetingOnly = /^(assalamu'?alaikum(\s+w\.?w\.?|\s+warahmatullahi\s+wabarakatuh)?|halo|hai|hi|hello|selamat\s+(pagi|siang|sore|malam)|pagi|siang|sore|malam|permisi|punten|tes|test|p)[\s!.,?]*$/i.test(cleanLower);
+
+    // Selain salam pembuka (pesan awal / salam) dan salam penutup, Aisah diam agar dijawab manusia
+    if (!isClosingOnly && !isFirstMessage && !isGreetingOnly) {
+      this.addMessageToHistory(sessionId, 'user', userMessage);
+      return {
+        reply: null,
+        skipReply: true,
+        provider: 'Human Handover (Silent)',
+        contextRetrieved: 'Dijawab Admin Manusia'
+      };
+    }
+
+    const intent = isClosingOnly ? 'closing' : 'greeting';
     const context = '';
-    const systemPrompt = this.buildSystemPrompt(context, isFirstMessage);
+    const systemPrompt = this.buildSystemPrompt(context, intent);
 
     let providerUsed = '';
     let replyText = '';
@@ -85,18 +114,24 @@ ATURAN WAJIB:
 
     // 2. Cek apakah ada API key yang terpasang
     if (!config.gemini.apiKey && !config.groq.apiKey) {
-      const defaultGreetings = [
+      const greetingTemplates = [
         'Halo Kak, terima kasih sudah menghubungi kami. Ada yang bisa kami bantu?',
         'Selamat siang Kak. Ada informasi atau bantuan yang bisa kami berikan hari ini?',
         'Halo Kak, senang melayani Anda. Silakan sampaikan hal yang ingin ditanyakan.'
       ];
-      const fallbackReply = defaultGreetings[Math.floor(Math.random() * defaultGreetings.length)];
+      const closingTemplates = [
+        'Sama-sama Kak, terima kasih kembali sudah menghubungi kami. Semoga harinya menyenangkan!',
+        'Terima kasih kembali Kak. Jika ada hal lain yang ingin disampaikan nanti, silakan hubungi kami lagi ya.'
+      ];
+      const list = intent === 'closing' ? closingTemplates : greetingTemplates;
+      const fallbackReply = list[Math.floor(Math.random() * list.length)];
       this.addMessageToHistory(sessionId, 'user', userMessage);
       this.addMessageToHistory(sessionId, 'assistant', fallbackReply);
       return {
         reply: fallbackReply,
-        provider: 'System Template (Salam)',
-        contextRetrieved: 'Salam Pembuka'
+        skipReply: false,
+        provider: intent === 'closing' ? 'System Template (Penutup)' : 'System Template (Salam)',
+        contextRetrieved: intent === 'closing' ? 'Salam Penutup' : 'Salam Pembuka'
       };
     }
 

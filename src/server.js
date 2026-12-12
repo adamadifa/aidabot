@@ -48,7 +48,10 @@ export function createServer() {
       const result = await aiService.generateReply(sessionId, message.trim());
       res.json({
         success: true,
-        reply: result.reply,
+        reply: result.skipReply || !result.reply
+          ? '[AI diam — pesan ini diteruskan untuk dijawab admin manusia]'
+          : result.reply,
+        skipReply: Boolean(result.skipReply),
         provider: result.provider,
         contextRetrieved: result.contextRetrieved,
       });

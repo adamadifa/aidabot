@@ -234,16 +234,21 @@ class WhatsAppBot {
 
       console.log(`\n[Pesan Masuk] Dari ${senderName} (${from}): "${cleanText}"`);
 
-      // 4. Tampilkan status "sedang mengetik..." (composing)
+      // 4. Generate jawaban AI (hanya salam pembuka & penutup; pertanyaan lain dilewati untuk dijawab manusia)
+      const { reply, skipReply, provider } = await aiService.generateReply(from, cleanText);
+
+      if (skipReply || !reply) {
+        console.log(`[Pesan Masuk] Tidak dibalas AI (${provider}) — menunggu balasan admin.`);
+        return;
+      }
+
+      // 5. Tampilkan status "sedang mengetik..." (composing) hanya jika AI akan membalas
       await this.sock.sendPresenceUpdate('composing', from);
 
-      // 5. Beri jeda sedikit agar natural seperti CS manusia
+      // 6. Beri jeda sedikit agar natural seperti CS manusia
       if (config.whatsapp.typingDelayMs > 0) {
         await new Promise((r) => setTimeout(r, config.whatsapp.typingDelayMs));
       }
-
-      // 6. Generate jawaban menggunakan AI RAG Engine
-      const { reply, provider } = await aiService.generateReply(from, cleanText);
 
       console.log(`[Pesan Keluar] Dibalas via ${provider}:`);
       console.log(reply.substring(0, 150) + (reply.length > 150 ? '...' : ''));
